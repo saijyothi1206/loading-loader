@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Loading Bar</title>
+    <style>
+        .container{
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-top: 200px;
+            justify-content: center; 
+            
+
+            }
+            .pContainer{
+            width: 80%;
+            height: 30px;
+            border: 2px solid gray;
+            border-radius: 30px;
+        }
+        #pBar{
+            /* width: 10px; */
+            border-radius: 30px; 
+            height: 100%;
+            background-color: aqua;
+        }
+    </style>
+</head>
+<body onload="load()">
+    <div class="container">
+        <h3 id="head">Loading</h3><br>
+    <div class="pContainer">
+        <div id="pBar">
+
+        </div>
+    </div>
+    <div id="wel" style="display: none;">Welcome to My Page</div>
+</div>
+
+<script>
+    let pVar = 0;
+    let bar = document.getElementById("pBar");
+    let msg = document.getElementById("wel");
+    let head = document.getElementById("head");
+    let show = document.getElementsByClassName("pContainer")[0];
+    function load() {
+        setInterval(()=>{
+        pVar++;
+        if(pVar<=100)
+        bar.style.width=`${pVar}%`;
+        else{
+            msg.style.display="flex";
+            head.style.display="none";
+            show.style.display="none";
+        }
+    },100);
+    }
+</script>
+
+</body>
+</html>
